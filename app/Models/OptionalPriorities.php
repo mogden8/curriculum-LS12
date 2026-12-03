@@ -2,22 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+#[Table(key: 'op_id')]
+#[Fillable('op_id', 'subcat_id', 'optional_priority', 'isCheckable')]
 class OptionalPriorities extends Model
 {
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use \Backpack\CRUD\app\Models\Traits\HasIdentifiableAttribute;
     use HasFactory;
-
-    protected $primaryKey = 'op_id';
-
-    // protected $guarded = ['op_id']; //its guarded or fillable, one or the other
-    protected $fillable = ['op_id', 'subcat_id', 'optional_priority', 'isCheckable'];
 
     public function optionalPrioritySubcategory(): BelongsTo
     {

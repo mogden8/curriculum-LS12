@@ -2,19 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
+#[Table(key: 'standard_category_id')]
+#[Fillable('sc_name', 'Standardtable')]
 class StandardCategory extends Model
 {
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
-
-    protected $primaryKey = 'standard_category_id';
-
-    protected $fillable = ['sc_name', 'Standardtable'];
 
     public function courses(): HasMany
     {

@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[Table(key: 'l_activity_id')]
+#[Fillable('l_activity', 'course_id', 'percentage')]
 class LearningActivity extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'l_activity_id';
-
-    protected $fillable = ['l_activity', 'course_id', 'percentage'];
 
     public function learningOutcomes(): BelongsToMany
     {

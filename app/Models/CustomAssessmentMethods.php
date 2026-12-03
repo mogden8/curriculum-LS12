@@ -3,22 +3,16 @@
 namespace App\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
+#[Table(key: 'custom_method_id')]
+#[Guarded('custom_method_id')]
 class CustomAssessmentMethods extends Model
 {
     use CrudTrait;
 
-    /*
-    |--------------------------------------------------------------------------
-    | GLOBAL VARIABLES
-    |--------------------------------------------------------------------------
-    */
-    protected $primaryKey = 'custom_method_id';
-
-    // protected $primaryKey = 'id';
-    // public $timestamps = false;
-    protected $guarded = ['custom_method_id'];
     // protected $fillable = [];
     // protected $hidden = [];
     // protected $dates = [];

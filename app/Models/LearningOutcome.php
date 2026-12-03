@@ -2,20 +2,20 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 // model for CourseLearningOutcomes
+#[Table(key: 'l_outcome_id')]
+#[Fillable('l_outcome', 'clo_shortphrase', 'course_id')]
 class LearningOutcome extends Model
 {
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
-
-    protected $primaryKey = 'l_outcome_id';
-
-    protected $fillable = ['l_outcome', 'clo_shortphrase', 'course_id'];
 
     public function course(): BelongsTo
     {

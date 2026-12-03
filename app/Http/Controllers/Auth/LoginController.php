@@ -7,11 +7,11 @@ use App\Providers\AppServiceProvider;
 use App\Rules\GoogleRecaptcha;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\App;
 
-class LoginController extends Controller implements HasMiddleware
+#[Middleware('guest', except: ['logout'])]
+class LoginController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
@@ -32,13 +32,6 @@ class LoginController extends Controller implements HasMiddleware
      * @var string
      */
     protected $redirectTo = AppServiceProvider::HOME;
-
-    public static function middleware(): array
-    {
-        return [
-            new Middleware('guest', except: ['logout']),
-        ];
-    }
 
     protected function validateLogin(Request $request)
     {
