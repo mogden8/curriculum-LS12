@@ -12,8 +12,6 @@ class StandardCategory extends Model
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
 
-    protected $table = 'standard_categories';
-
     protected $primaryKey = 'standard_category_id';
 
     protected $fillable = ['sc_name', 'Standardtable'];

@@ -10,8 +10,6 @@ class Campus extends Model
 {
     use HasFactory;
 
-    protected $table = 'campuses';
-
     protected $primaryKey = 'campus_id';
 
     protected $guarded = 'campus_id';

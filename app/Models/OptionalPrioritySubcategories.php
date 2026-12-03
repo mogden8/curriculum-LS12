@@ -15,8 +15,6 @@ class OptionalPrioritySubcategories extends Model
 
     protected $primaryKey = 'subcat_id';
 
-    protected $table = 'optional_priority_subcategories';
-
     protected $fillable = [
         'subcat_id',
         'subcat_name',

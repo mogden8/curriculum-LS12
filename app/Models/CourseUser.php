@@ -9,8 +9,6 @@ class CourseUser extends Model
 {
     use HasFactory;
 
-    protected $table = 'course_users';
-
     protected $primary = 'id';
 
     protected $guarded = ['permission'];

@@ -13,8 +13,6 @@ class LearningOutcome extends Model
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
 
-    protected $table = 'learning_outcomes';
-
     protected $primaryKey = 'l_outcome_id';
 
     protected $fillable = ['l_outcome', 'clo_shortphrase', 'course_id'];

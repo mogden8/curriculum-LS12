@@ -14,8 +14,6 @@ class OptionalPriorities extends Model
     use \Backpack\CRUD\app\Models\Traits\HasIdentifiableAttribute;
     use HasFactory;
 
-    protected $table = 'optional_priorities';
-
     protected $primaryKey = 'op_id';
 
     // protected $guarded = ['op_id']; //its guarded or fillable, one or the other

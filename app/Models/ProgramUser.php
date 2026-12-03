@@ -9,8 +9,6 @@ class ProgramUser extends Model
 {
     use HasFactory;
 
-    protected $table = 'program_users';
-
     protected $primary = 'id';
 
     protected $guarded = ['permission'];

@@ -11,7 +11,5 @@ class Custom_assessment_methods extends Model
 
     protected $primaryKey = 'custom_method_id';
 
-    protected $table = 'custom_assessment_methods';
-
     protected $fillable = ['custom_methods'];
 }

@@ -15,8 +15,6 @@ class Program extends Model
 
     protected $primaryKey = 'program_id';
 
-    protected $table = 'programs';
-
     protected $fillable = ['program', 'faculty', 'department',  'level', 'status', 'ProgramOC'];
 
     protected $guarded = ['program_id'];

@@ -12,8 +12,6 @@ class StandardsScaleCategory extends Model
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
 
-    protected $table = 'standards_scale_categories';
-
     protected $primaryKey = 'scale_category_id';
 
     protected $fillable = ['name', 'description', 'Scaletable'];

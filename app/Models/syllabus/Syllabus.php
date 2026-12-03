@@ -12,8 +12,6 @@ class Syllabus extends Model
 
     protected $guarded = ['id', 'course_id'];
 
-    protected $table = 'syllabi';
-
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(\App\Models\User::class, 'syllabi_users', 'syllabus_id', 'user_id')->withPivot('permission');

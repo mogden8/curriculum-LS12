@@ -9,7 +9,5 @@ class OkanaganSyllabus extends Model
 {
     use HasFactory;
 
-    protected $table = 'okanagan_syllabi';
-
     public $timestamps = false;
 }

@@ -11,8 +11,6 @@ class StandardScale extends Model
 {
     use HasFactory;
 
-    protected $table = 'standard_scales';
-
     protected $primaryKey = 'standard_scale_id';
 
     protected $fillable = ['standard_scale_id', 'scale_category_id', 'title', 'abbreviation', 'description', 'colour'];

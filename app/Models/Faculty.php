@@ -11,8 +11,6 @@ class Faculty extends Model
 {
     use HasFactory;
 
-    protected $table = 'faculties';
-
     protected $primaryKey = 'faculty_id';
 
     protected $guarded = 'faculty_id';

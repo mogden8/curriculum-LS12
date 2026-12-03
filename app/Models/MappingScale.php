@@ -13,8 +13,6 @@ class MappingScale extends Model
     use \Backpack\CRUD\app\Models\Traits\HasIdentifiableAttribute;
     use HasFactory;
 
-    protected $table = 'mapping_scales';
-
     protected $primaryKey = 'map_scale_id';
 
     protected $fillable = ['map_scale_id', 'title', 'abbreviation', 'description', 'colour', 'mapping_scale_categories_id'];

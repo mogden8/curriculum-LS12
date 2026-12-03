@@ -12,8 +12,6 @@ class MappingScaleCategory extends Model
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
 
-    protected $table = 'mapping_scale_categories';
-
     protected $primaryKey = 'mapping_scale_categories_id';
 
     protected $fillable = ['title', 'description', 'msc_title', 'Mappingtable'];
