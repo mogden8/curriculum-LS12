@@ -42,9 +42,9 @@
         </datalist>
 
     {{-- HINT --}}
-    @if (isset($field['hint']))
+    @isset($field['hint'])
         <p class="help-block">{!! $field['hint'] !!}</p>
-    @endif
+    @endisset
 
 @include('crud::fields.inc.wrapper_end')
 

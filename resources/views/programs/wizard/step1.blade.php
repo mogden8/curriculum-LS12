@@ -283,7 +283,7 @@
 
                                                             <form action="{{route('program.category.update', $category->plo_category_id)}}" method="POST">
                                                                 @csrf
-                                                                {{method_field('POST')}}
+                                                                @method('POST')
 
                                                                 <div class="modal-body">
                                                                     <div class="form-floating mb-3">
@@ -319,7 +319,7 @@
 
                                                             <form action="{{route('program.category.destroy', $category->plo_category_id)}}" method="POST">
                                                                 @csrf
-                                                                {{method_field('DELETE')}}
+                                                                @method('DELETE')
                                                                 <input type="hidden" class="form-check-input " name="program_id"
                                                                     value={{$program->program_id}}>
 
@@ -376,7 +376,9 @@
                                     @csrf
                                     <table class="table table-light table-bordered table" style="width: 100%; margin: auto; table-layout:auto;">
                                         <tbody>
-                                            <?php $count = 0 ?>
+                                            @php
+$count = 0
+@endphp
                                             <!--Categories for PLOs -->
                                             @foreach ($ploCategories as $plo)
                                                 @if ($plo->plo_category != NULL)
@@ -727,7 +729,7 @@
                 </div>
                 <form action="{{route('plo.destroy', $plo->pl_outcome_id)}}" method="POST">
                     @csrf
-                    {{method_field('DELETE')}}
+                    @method('DELETE')
                     <input type="hidden" class="form-check-input" name="program_id" value={{$program->program_id}}>
                     <div class="modal-footer">
                         <button style="width:60px" type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
@@ -748,7 +750,7 @@
                 </div>
                 <form action="{{route('program.outcomes.update', $plo->pl_outcome_id)}}" method="POST">
                     @csrf
-                    {{method_field('POST')}}
+                    @method('POST')
                     <div class="modal-body">
                         <div class="form-floating mb-3">
                             <textarea id="editPLOinput{{$plo->pl_outcome_id}}" name="plo" class="form-control" placeholder="E.g. Develop..." style="height: 100px" required>{{$plo->pl_outcome}}</textarea>

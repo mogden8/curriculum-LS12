@@ -9,7 +9,7 @@
             
             <form action="{{ route('syllabus.duplicate', $syllabus->id) }}" method="GET">
                 @csrf
-                {{method_field('GET')}}
+                @method('GET')
                 <div class="modal-body text-start">
                     <div class="form-group row">
                         <label for="course_code" class="col-md-3 col-form-label">Course Code <span class="requiredField">*</span></label>

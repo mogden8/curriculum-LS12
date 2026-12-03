@@ -278,8 +278,8 @@
                                             </td>
                                             @foreach ($ploChunk as $ploData)
                                                 @php $plo = $ploData['plo']; @endphp
-                                                @if(isset($store[$plo->pl_outcome_id][$course->course_id]))
-                                                    @if(isset($store[$plo->pl_outcome_id][$course->course_id]['map_scale_id_tie']))
+                                                @isset($store[$plo->pl_outcome_id][$course->course_id])
+                                                    @isset($store[$plo->pl_outcome_id][$course->course_id]['map_scale_id_tie'])
                                                         <td style="vertical-align:middle; background-color:#999; text-align:center">
                                                             <span>{{ $store[$plo->pl_outcome_id][$course->course_id]['map_scale_abv'] }}</span>
                                                         </td>
@@ -287,10 +287,10 @@
                                                         <td style="vertical-align:middle; background-color:{{ $store[$plo->pl_outcome_id][$course->course_id]['colour'] }}; text-align:center">
                                                             <span>{{ $store[$plo->pl_outcome_id][$course->course_id]['map_scale_abv'] }}</span>
                                                         </td>
-                                                    @endif
+                                                    @endisset
                                                 @else
                                                     <td style="vertical-align:middle; background-color:white; text-align:center">&#63;</td>
-                                                @endif
+                                                @endisset
                                             @endforeach
                                         </tr>
                                     @endforeach

@@ -1,6 +1,6 @@
 <!-- Backpack Table Field Type, plus a little something... -->
 
-<?php
+@php
     $max = isset($field['max']) && (int) $field['max'] > 0 ? $field['max'] : -1;
     $min = isset($field['min']) && (int) $field['min'] > 0 ? $field['min'] : -1;
     $item_name = strtolower(isset($field['entity_singular']) && ! empty($field['entity_singular']) ? $field['entity_singular'] : $field['label']);
@@ -26,8 +26,8 @@
 
     $field['wrapper'] = $field['wrapper'] ?? $field['wrapperAttributes'] ?? [];
     $field['wrapper']['data-field-type'] = 'table';
-    $field['wrapper']['data-field-name'] = $field['name'];
-?>
+    $field['wrapper']['data-field-name'] = $field['name']
+@endphp
 @include('crud::fields.inc.wrapper_start')
 
     <label>{!! $field['label'] !!}</label>
@@ -50,10 +50,16 @@
             <thead>
                 <tr>
                     @foreach( $field['columns'] as $column )
-                    <?php $colname = explode('-', $column)[0];
-                    if($colname == "id")$colname = "";?>
-                    <th style="font-weight: 600!important;<?php echo (isset(explode('-', $column)[3])) ? "width:".explode('-', $column)[3]."%;" : "" ?>" >
-                        {{ $colname }}<?php $details = explode('-', $column);echo isset($details[2]) ? "&nbsp;&nbsp;<span style=\"color:red\">*</span>" : ""?>
+                    @php
+$colname = explode('-', $column)[0];
+                    if($colname == "id")$colname = ""
+@endphp
+                    <th style="font-weight: 600!important;@php
+echo (isset(explode('-', $column)[3])) ? "width:".explode('-', $column)[3]."%;" : ""
+@endphp" >
+                        {{ $colname }}@php
+$details = explode('-', $column);echo isset($details[2]) ? "&nbsp;&nbsp;<span style=\"color:red\">*</span>" : ""
+@endphp
                     </th>
                     @endforeach
                     <th class="text-center"> {{-- <i class="la la-sort"></i> --}} </th>
@@ -65,10 +71,14 @@
 
                 <tr class="array-row clonable" style="display: none;">
                     @foreach( $field['columns'] as $column => $label)
-                    <?php $details = explode('-', $label);                    
-                    $isreq = (isset($details[2])) ? "treq=true" : "" ?>
+                    @php
+$details = explode('-', $label);                    
+                    $isreq = (isset($details[2])) ? "treq=true" : ""
+@endphp
                     <td>
-                        <input class="form-control form-control-sm" <?php   $typ =  "type=" . explode('-',$label)[1]; ?> {{ $typ }} {{ $isreq }} data-cell-name="item.{{ $column }}">
+                        <input class="form-control form-control-sm" @php
+  $typ =  "type=" . explode('-',$label)[1]
+@endphp {{ $typ }} {{ $isreq }} data-cell-name="item.{{ $column }}">
                     </td>
                     @endforeach
                     <td>
@@ -90,9 +100,9 @@
     </div>
 
     {{-- HINT --}}
-    @if (isset($field['hint']))
+    @isset($field['hint'])
         <p class="help-block">{!! $field['hint'] !!}</p>
-    @endif
+    @endisset
 @include('crud::fields.inc.wrapper_end')
 
 {{-- ########################################## --}}

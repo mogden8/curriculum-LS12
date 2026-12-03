@@ -64,11 +64,11 @@
                                                 <option value="Think-pair-share">
                                                 <option value="Tutorial">
                                                 <option value="Venn diagram">
-                                                @if(isset($custom_activities))
+                                                @isset($custom_activities)
                                                     @foreach($custom_activities as $activity)
                                                     <option value={{$activity->custom_activities}}>
                                                     @endforeach
-                                                @endif
+                                                @endisset
                                             </datalist>
                                         </div>
                                         <div class="col-2">
@@ -161,7 +161,7 @@
                         <div id="admins" class="mb-5">
                         <form action="{{route('courses.tlaReorder', $course->course_id)}}" method="POST">
                             @csrf
-                            {{method_field('POST')}}
+                            @method('POST')
                             <table class="table table-light reorder-tbl-rows mb-4" id="l_activity_table">
                                 <tr class="table-primary">
                                     <th class="text-center">#</th>
@@ -196,12 +196,12 @@
                                         </tr>
                                     @endforeach
 
-                                    <?php
+                                    @php
                                     $learningActivitiesTotal = 0;
                                     foreach($l_activities as $l_activity) {
                                         $learningActivitiesTotal += $l_activity->percentage ?? 0;
                                     }
-                                    ?>
+@endphp
 
                                     <tr class="table-secondary fw-bold">
                                         <td></td>

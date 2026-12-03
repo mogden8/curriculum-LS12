@@ -1,45 +1,45 @@
-@if (session('errorMessages'))
-    @foreach(session('errorMessages') as $errMsg)
+@session('errorMessages')
+    @foreach($value as $errMsg)
         <div class="alert alert-danger" role="alert">
             {!! $errMsg !!}
         </div>
     @endforeach
-@endif
+@endsession
 
-@if (session('warningMessages'))
-    @foreach(session('warningMessages') as $warningMsg)
+@session('warningMessages')
+    @foreach($value as $warningMsg)
         <div class="alert alert-warning" role="alert">
             {!! $warningMsg !!}
         </div>
     @endforeach
-@endif
+@endsession
 
-@if (session('successMessages'))
-    @foreach(session('successMessages') as $successMsg)
+@session('successMessages')
+    @foreach($value as $successMsg)
         <div class="alert alert-success" role="alert">
             {!! $successMsg !!}
         </div>
     @endforeach
-@endif
+@endsession
 
-@if(session('success'))
+@session('success')
     <div class="alert alert-success" role="alert">
-        {{ session('success') }}
+        {{ $value }}
     </div>
-@endif
+@endsession
 
-@if(session('warning'))
+@session('warning')
     <div class="alert alert-warning" role="alert">
-        {{ session('warning') }}
+        {{ $value }}
     </div>
-@endif
+@endsession
 
 
-@if(session('error'))
+@session('error')
     <div class="alert alert-danger" role="alert">
-        {{ session('error') }}
+        {{ $value }}
     </div>
-@endif
+@endsession
 
 @if (count($errors) > 0) 
     @foreach($errors->all() as $error)

@@ -151,7 +151,9 @@
                                                                                                                 <tbody>
                                                                                                                     @if ($courseProgram->ploCategories->count() > 0)
 
-                                                                                                                        <?php $pos = 0 ?>
+                                                                                                                        @php
+$pos = 0
+@endphp
                                                                                                                         @foreach ($courseProgram->ploCategories as $ploCategory)
                                                                                                                             @if ($ploCategory->plos->count() > 0)
                                                                                                                                 <tr>
@@ -160,7 +162,9 @@
                                                                                                                                 @foreach ($ploCategory->plos as $plo)
 
                                                                                                                                 <tr>
-                                                                                                                                    <?php $pos++ ?>
+                                                                                                                                    @php
+$pos++
+@endphp
                                                                                                                                     <td style="width:5%" >{{$pos}}</td>
                                                                                                                                     <td>
                                                                                                                                         <b>{{$plo->plo_shortphrase}}</b><br>
@@ -169,27 +173,31 @@
                                                                                                                                     @foreach($courseProgram->mappingScaleLevels as $programMappingScaleLevel)
                                                                                                                                         <td>
                                                                                                                                             <div class="form-check">
-                                                                                                                                                <input  class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="{{$programMappingScaleLevel->map_scale_id}}" @if(isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot)) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == $programMappingScaleLevel->map_scale_id) checked=checked @endif @endif>
+                                                                                                                                                <input  class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="{{$programMappingScaleLevel->map_scale_id}}" @isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == $programMappingScaleLevel->map_scale_id) checked=checked @endif @endisset>
                                                                                                                                             </div>
                                                                                                                                         </td>
                                                                                                                                     @endforeach
                                                                                                                                     <td>
                                                                                                                                         <div class="form-check">
-                                                                                                                                            <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="0" @if(isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot)) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == 0) checked=checked @endif @else checked @endif >
+                                                                                                                                            <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="0" @isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == 0) checked=checked @endif @else checked @endisset >
                                                                                                                                         </div>
                                                                                                                                     </td>
                                                                                                                                 </tr>
                                                                                                                                 @endforeach
                                                                                                                             @endif
                                                                                                                         @endforeach
-                                                                                                                        <?php $hasRan = FALSE ?>
+                                                                                                                        @php
+$hasRan = FALSE
+@endphp
                                                                                                                         @foreach ($courseProgram->programLearningOutcomes as $plo)
                                                                                                                             @if (!isset($plo->category))
                                                                                                                                 @if (! $hasRan)
                                                                                                                                     <tr>
                                                                                                                                         <td class="table-active" colspan="42">Uncategorized PLOs</td>
                                                                                                                                     </tr>
-                                                                                                                                    <?php $hasRan = TRUE ?>
+                                                                                                                                    @php
+$hasRan = TRUE
+@endphp
                                                                                                                                 @endif
                                                                                                                             <tr>
                                                                                                                                 <td>{{$pos++ + 1}}</td>
@@ -200,13 +208,13 @@
                                                                                                                                 @foreach($courseProgram->mappingScaleLevels as $programMappingScaleLevel)
                                                                                                                                     <td>
                                                                                                                                         <div class="form-check">
-                                                                                                                                            <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="{{$programMappingScaleLevel->map_scale_id}}" @if(isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot)) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == $programMappingScaleLevel->map_scale_id) checked=checked @endif @endif>
+                                                                                                                                            <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="{{$programMappingScaleLevel->map_scale_id}}" @isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == $programMappingScaleLevel->map_scale_id) checked=checked @endif @endisset>
                                                                                                                                         </div>
                                                                                                                                     </td>
                                                                                                                                 @endforeach
                                                                                                                                 <td>
                                                                                                                                     <div class="form-check">
-                                                                                                                                        <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="0" @if(isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot)) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == 0) checked=checked @endif @else checked @endif >
+                                                                                                                                        <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$plo->pl_outcome_id}}]" value="0" @isset($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot) @if($courseLearningOutcome->programLearningOutcomes->find($plo->pl_outcome_id)->pivot->map_scale_id == 0) checked=checked @endif @else checked @endisset >
                                                                                                                                     </div>
                                                                                                                                 </td>
                                                                                                                             </tr>
@@ -227,13 +235,13 @@
                                                                                                                                 @foreach($courseProgram->mappingScaleLevels as $programMappingScaleLevel)
                                                                                                                                     <td>
                                                                                                                                         <div class="form-check">
-                                                                                                                                            <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$pl_outcome->pl_outcome_id}}]" value="{{$programMappingScaleLevel->map_scale_id}}" @if(isset($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot)) @if($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot->map_scale_id == $programMappingScaleLevel->map_scale_id) checked=checked @endif @endif>
+                                                                                                                                            <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$pl_outcome->pl_outcome_id}}]" value="{{$programMappingScaleLevel->map_scale_id}}" @isset($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot) @if($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot->map_scale_id == $programMappingScaleLevel->map_scale_id) checked=checked @endif @endisset>
                                                                                                                                         </div>
                                                                                                                                     </td>
                                                                                                                                 @endforeach
                                                                                                                                 <td>
                                                                                                                                     <div class="form-check">
-                                                                                                                                        <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$pl_outcome->pl_outcome_id}}]" value="0" @if(isset($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot)) @if($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot->map_scale_id == 0) checked=checked @endif @else checked @endif >
+                                                                                                                                        <input class="form-check-input position-static" type="radio" name="map[{{$courseLearningOutcome->l_outcome_id}}][{{$pl_outcome->pl_outcome_id}}]" value="0" @isset($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot) @if($courseLearningOutcome->programLearningOutcomes->find($pl_outcome->pl_outcome_id)->pivot->map_scale_id == 0) checked=checked @endif @else checked @endisset >
                                                                                                                                     </div>
                                                                                                                                 </td>
                                                                                                                             </tr>

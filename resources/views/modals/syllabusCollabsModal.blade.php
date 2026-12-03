@@ -1,5 +1,7 @@
 <!-- start of add/edit syllabus collaborators modal -->
-<?php $syllabusPermission = $user->syllabi->where('id', $syllabus->id)->first(); ?>
+@php
+$syllabusPermission = $user->syllabi->where('id', $syllabus->id)->first()
+@endphp
 <div id="addSyllabusCollaboratorsModal{{$syllabus->id}}" class="modal fade text-start" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="addSyllabusCollaboratorsModalLabel{{$syllabus->id}}" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered" role="document">
         <div class="modal-content">

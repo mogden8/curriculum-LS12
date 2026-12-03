@@ -8,11 +8,11 @@
                 <div class="card-header">{{ __('Reset Password') }}</div>
 
                 <div class="card-body">
-                    @if (session('status'))
+                    @session('status')
                         <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
+                            {{ $value }}
                         </div>
-                    @endif
+                    @endsession
 
                     <form method="POST" action="{{ route('password.email') }}">
                         @csrf

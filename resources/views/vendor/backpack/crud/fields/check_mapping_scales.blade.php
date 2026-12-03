@@ -61,7 +61,8 @@
             </div>
             <div class="card-body row" style="padding:0;">
             @foreach ($category as $attr => $option)
-                <?php $pKey = "";
+                @php
+$pKey = "";
                 $disp = "";
                 foreach($option as $key => $item){
                     if($key == $key_attribute){
@@ -73,7 +74,7 @@
                     }
                     else{ $disp = "<span>$item</span>&nbsp;&nbsp;" . $disp; }
                 }
-                ?>
+@endphp
                 <div class="col-sm-3">
                     <div class="checkbox" style="padding:0 5px;">
                         <input type="checkbox" value="{{ $pKey }}"><br>
@@ -87,9 +88,9 @@
     </div>
 
     {{-- HINT --}}
-    @if (isset($field['hint']))
+    @isset($field['hint'])
         <p class="help-block">{!! $field['hint'] !!}</p>
-    @endif
+    @endisset
 @include('crud::fields.inc.wrapper_end')
 
 

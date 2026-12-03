@@ -150,7 +150,7 @@
 
                     <form action="{{route('courses.destroy', $course->course_id)}}" method="POST">
                         @csrf
-                        {{method_field('DELETE')}}
+                        @method('DELETE')
 
                         <div class="modal-footer">
                             <button style="width:60px" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
@@ -173,7 +173,7 @@
                 </div>
                 <form action="{{ route('courses.duplicate', $course->course_id) }}" method="POST">
                     @csrf
-                    {{method_field('POST')}}
+                    @method('POST')
 
                     <div class="modal-body">
 

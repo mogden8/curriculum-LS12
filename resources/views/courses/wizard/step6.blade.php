@@ -162,7 +162,7 @@
 
                                     <!--Accordions-->
                                     <form id="optinal" action="{{route('storeOptionalPLOs')}}" method="POST">
-                                        {{ csrf_field() }}
+                                        @csrf
 
                                         <input type="hidden" name="course_id" value="{{$course->course_id}}">
                                         <div class="accordion" id="PrioritiesAccordions">

@@ -55,7 +55,7 @@
                                 </div>
                                 <form action="{{ route('courses.duplicate', $course->course_id) }}" method="POST">
                                     @csrf
-                                    {{method_field('POST')}}
+                                    @method('POST')
 
                                     <div class="modal-body">
 
@@ -142,7 +142,7 @@
 
                                     <form method="POST" action="{{ action([\App\Http\Controllers\CourseController::class, 'update'], $course->course_id) }}">
                                         @csrf
-                                        {{method_field('PUT')}}
+                                        @method('PUT')
 
                                         <div class="modal-body">
                                             <div class="form-group row">
@@ -336,7 +336,7 @@
 
                                     <form action="{{route('courses.destroy', $course->course_id)}}" method="POST">
                                         @csrf
-                                        {{method_field('DELETE')}}
+                                        @method('DELETE')
                                         <input type="hidden" class="form-check-input " name="program_id"
                                             value={{$course->program_id}}>
 

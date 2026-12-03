@@ -52,7 +52,8 @@
         @foreach ($field['options']['categories'] as $catname => $category)
         <div class="category"><h4>{{ $catname }}</h4>
             @foreach ($category as $attr => $option)
-                <?php $pKey = "";
+                @php
+$pKey = "";
                 $disp = "";
                 foreach($option as $key => $item){
                     if($key == $key_attribute){
@@ -64,7 +65,7 @@
                     }
                     else{ $disp .= "<span>$item</span>&nbsp;&nbsp;"; }
                 }
-                ?>
+@endphp
                 <div class="col-sm-4">
                     <div class="checkbox">
                       <label class="font-weight-normal">
@@ -78,9 +79,9 @@
     </div>
 
     {{-- HINT --}}
-    @if (isset($field['hint']))
+    @isset($field['hint'])
         <p class="help-block">{!! $field['hint'] !!}</p>
-    @endif
+    @endisset
 @include('crud::fields.inc.wrapper_end')
 
 

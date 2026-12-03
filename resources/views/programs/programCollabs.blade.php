@@ -1,5 +1,7 @@
 <!-- start of add/edit program collaborators modal -->
-<?php $programPermission = $user->programs->where('program_id', $program->program_id)->first(); ?>
+@php
+$programPermission = $user->programs->where('program_id', $program->program_id)->first()
+@endphp
 <div id="addProgramCollaboratorsModal{{$program->program_id}}" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="addProgramCollaboratorsModalLabel{{$program->program_id}}" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered" role="document">
         <div class="modal-content">

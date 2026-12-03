@@ -15,7 +15,7 @@
                             Once they register, you may add them as collaborators to your courses/programs.</p>
 
                         <form class="form-horizontal" method="POST" action="{{ route('storeInvitation') }}">
-                            {{ csrf_field() }}
+                            @csrf
 
                             <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
                                 <label for="email" class="col-md-4 control-label">E-Mail Address:</label>
@@ -25,11 +25,11 @@
                                     <input type="hidden" class="form-check-input" name="user_id" value={{Auth::id()}}>
                                     <input type="hidden" class="form-check-input" name="type" value="unassigned">
 
-                                    @if ($errors->has('email'))
+                                    @error('email')
                                         <span class="help-block">
-                                            <strong>{{ $errors->first('email') }}</strong>
+                                            <strong>{{ $message }}</strong>
                                         </span>
-                                    @endif
+                                    @enderror
                                 </div>
                             </div>
 

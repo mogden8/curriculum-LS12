@@ -169,11 +169,11 @@
                                                     <option value="Term/research paper">
                                                     <option value="Thesis statement">
 
-                                                    @if(isset($custom_methods))
+                                                    @isset($custom_methods)
                                                         @foreach($custom_methods as $method)
                                                         <option value={{$method->custom_methods}}>
                                                         @endforeach
-                                                    @endif
+                                                    @endisset
                                                 </datalist>
                                             </div>
                                             <div class="col-4">

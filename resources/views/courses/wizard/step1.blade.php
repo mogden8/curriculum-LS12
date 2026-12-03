@@ -156,7 +156,7 @@
                         @else
                             <form action="{{route('courses.loReorder', $course->course_id)}}" method="POST">
                                 @csrf
-                                {{method_field('POST')}}
+                                @method('POST')
                                 <table class="table table-light reorder-tbl-rows" >
                                     <tr class="table-primary">
                                         <th class="text-center">#</th>
@@ -207,7 +207,7 @@
                                         </div>
                                         <form class="float-right ml-2" action="{{route('lo.destroy', $l_outcome->l_outcome_id)}}" method="POST">
                                             @csrf
-                                            {{method_field('DELETE')}}
+                                            @method('DELETE')
                                             <input type="hidden" name="course_id" value="{{$course->course_id}}">
                                             <div class="modal-footer">
                                                 <button style="width:60px" type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>

@@ -177,7 +177,7 @@
         </div>
     </div>
 
-    @if(empty($syllabus))
+    @empty($syllabus)
     <div class="alert alert-warning">
         <!-- <i class="bi bi-info-circle-fill pr-2 fs-3"></i> -->
         <button type="button" class="close" data-dismiss="alert">×</button>
@@ -185,7 +185,7 @@
             {!! $inputFieldDescriptions['saveWarning']!!}
         </div>
     </div>
-    @endif
+    @endempty
 
 
     <form class="row gy-4 courseInfo needs-validation" novalidate method="POST" id="sylabusGenerator" action="{{!empty($syllabus) ? action([\App\Http\Controllers\SyllabusController::class, 'save'], $syllabus->id) : action([\App\Http\Controllers\SyllabusController::class, 'save'])}}">
@@ -758,7 +758,7 @@
         </div>
 
 
-        @if (isset($courseAlignment))
+        @isset($courseAlignment)
         <div class="p-0 m-0" id="courseAlignment">
             <h5 class="fw-bold pt-4 mb-2 col-12 pt-4 mb-4 mt-2">
                 Course Alignment
@@ -794,9 +794,9 @@
         </div>
         @else
         <div class="p-0 m-0" id="courseAlignment"></div>
-        @endif
+        @endisset
 
-        @if (isset($outcomeMaps))
+        @isset($outcomeMaps)
         <div class="p-0 m-0" id="outcomeMapsDiv">
             @foreach ($outcomeMaps as $programId => $outcomeMap)
             <div class="p-0 m-0" id="outcomeMapsDiv">
@@ -907,11 +907,11 @@
                             @foreach ($outcomeMap['clos'] as $clo)
                             <tr>
                                 <td class="w-auto">
-                                    @if (isset($clo->clo_shortphrase))
+                                    @isset($clo->clo_shortphrase)
                                     {{$clo->clo_shortphrase}}
                                     @else
                                     {{$clo->l_outcome}}
-                                    @endif
+                                    @endisset
                                 </td>
                                 @foreach ($outcomeMap['program']->ploCategories as $category)
                                 @if ($category->plos->count() > 0)
@@ -959,7 +959,7 @@
 </div>
 @else
 <div class="p-0 m-0" id="outcomeMapsDiv"></div>
-@endif
+@endisset
 
 <!-- learning analytics and learning resources OK -->
 <div class="col-12">
@@ -1139,7 +1139,7 @@
             <br>
 
             <div id="creativeCommonsInput" class="col-12">
-                @if(isset($syllabus->cc_license))
+                @isset($syllabus->cc_license)
                 <h6><strong><u>Select a Creative Commons License:</u></strong></h6>
                 <br>
                 <table>
@@ -1263,7 +1263,7 @@
                         </td>
                     </tr>
                 </table>
-                @endif
+                @endisset
             </div>
 
         </div>
@@ -1371,8 +1371,8 @@
 </div>
 
 <script type="application/javascript">
-    var syllabus = <?php echo json_encode($syllabus); ?>;
-    var faculties = <?php echo json_encode($faculties); ?>;
+    var syllabus = @json($syllabus);
+    var faculties = @json($faculties);
 
     var vFaculties = faculties.filter(item => {
         return item.campus_id === 1;
@@ -1380,7 +1380,7 @@
     var oFaculties = faculties.filter(item => {
         return item.campus_id === 2;
     });
-    var departments = <?php echo json_encode($departments); ?>;
+    var departments = @json($departments);
 
     function autoResize(textarea) {
         validateMaxlength();

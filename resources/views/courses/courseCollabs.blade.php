@@ -1,5 +1,7 @@
 <!-- start of add/edit course collaborators modal -->
-<?php $coursePermission = $user->courses->where('course_id', $course->course_id)->first(); ?>
+@php
+$coursePermission = $user->courses->where('course_id', $course->course_id)->first()
+@endphp
 <div id="addCourseCollaboratorsModal{{$course->course_id}}" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="addCourseCollaboratorsModalLabel{{$course->course_id}}" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered" role="document">
         <div class="modal-content">

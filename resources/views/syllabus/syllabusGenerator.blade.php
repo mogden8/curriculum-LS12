@@ -19,7 +19,7 @@
                         </div>
                         <form action="{{ route('syllabus.duplicate', $syllabus->id) }}" method="GET">
                             @csrf
-                            {{method_field('GET')}}
+                            @method('GET')
                             <div class="modal-body">
 
                                 <div class="form-group row">
@@ -1112,7 +1112,7 @@
             }
         });
 
-        var syllabus = <?php echo json_encode($syllabus);?>;
+        var syllabus = @json($syllabus);
         $('[data-toggle="tooltip"]').tooltip();
         // add on change event listener to campus select 
         $('#campus').change(function(){
