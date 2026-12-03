@@ -2,21 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
+#[Table(key: 'scale_category_id')]
+#[Fillable('name', 'description', 'Scaletable')]
 class StandardsScaleCategory extends Model
 {
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
-
-    protected $table = 'standards_scale_categories';
-
-    protected $primaryKey = 'scale_category_id';
-
-    protected $fillable = ['name', 'description', 'Scaletable'];
 
     public function courses(): HasMany
     {

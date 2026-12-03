@@ -2,19 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\View\View;
 
-class FAQController extends Controller implements HasMiddleware
+#[Middleware('auth', except: ['index'])]
+class FAQController extends Controller
 {
-    public static function middleware(): array
-    {
-        return [
-            new Middleware('auth', except: ['index']),
-        ];
-    }
-
     // Testing Changes to main (remove comment later)
     /**
      * Show the application dashboard.

@@ -2,21 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
+#[Table(key: 'mapping_scale_categories_id')]
+#[Fillable('title', 'description', 'msc_title', 'Mappingtable')]
 class MappingScaleCategory extends Model
 {
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
-
-    protected $table = 'mapping_scale_categories';
-
-    protected $primaryKey = 'mapping_scale_categories_id';
-
-    protected $fillable = ['title', 'description', 'msc_title', 'Mappingtable'];
 
     public function mappingScales(): HasMany
     {

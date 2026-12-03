@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Table(key: 'plo_category_id')]
+#[Fillable('program_id', 'plo_category', 'position')]
 class PLOCategory extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'plo_category_id';
-
-    protected $fillable = ['program_id', 'plo_category', 'position'];
 
     protected static function boot()
     {
@@ -20,8 +20,8 @@ class PLOCategory extends Model
 
         static::addGlobalScope('order', function ($builder) {
             $builder->orderByRaw('CASE WHEN p_l_o_categories.position IS NULL THEN 1 ELSE 0 END')
-                ->orderBy('p_l_o_categories.position', 'asc')
-                ->orderBy('p_l_o_categories.plo_category_id', 'asc');
+                ->orderBy('p_l_o_categories.position')
+                ->orderBy('p_l_o_categories.plo_category_id');
         });
     }
 
@@ -30,8 +30,8 @@ class PLOCategory extends Model
         $categories = static::withoutGlobalScope('order')
             ->where('program_id', $programId)
             ->orderByRaw('CASE WHEN position IS NULL THEN 1 ELSE 0 END')
-            ->orderBy('position', 'asc')
-            ->orderBy('plo_category_id', 'asc')
+            ->orderBy('position')
+            ->orderBy('plo_category_id')
             ->get(['plo_category_id', 'position']);
 
         foreach ($categories as $index => $category) {

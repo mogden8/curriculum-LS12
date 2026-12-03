@@ -146,7 +146,7 @@
                                                 <td class="text-center align-middle">
                                                     <form action="{{route('mappingScale.destroy', $ms->map_scale_id)}}" method="POST">
                                                         @csrf
-                                                        {{method_field('DELETE')}}
+                                                        @method('DELETE')
                                                         <input type="hidden" class="form-check-input" name="program_id" value="{{$program->program_id}}">
                                                         <button type="submit" style="width:60px" class="btn btn-danger btn-sm m-1">Delete</button>
                                                         
@@ -180,7 +180,7 @@
                                             <td class="text-center align-middle">
                                                 <form action="{{route('mappingScale.destroy', $ms->map_scale_id)}}" method="POST">
                                                     @csrf
-                                                    {{method_field('DELETE')}}
+                                                    @method('DELETE')
                                                     <input type="hidden" class="form-check-input" name="program_id" value="{{$program->program_id}}">
                                                         <button type="button" class="btn btn-secondary btn-sm m-1" data-toggle="modal" style="width:60px;" data-target="#editMSModal{{$ms->map_scale_id}}">
                                                             Edit
@@ -199,7 +199,7 @@
                                                             </div>
                                                             <form action="{{route('program.mappingScale.update', $ms->map_scale_id)}}" method="POST">
                                                                 @csrf
-                                                                {{method_field('POST')}}
+                                                                @method('POST')
                                                                 <div class="modal-body">
                                                                     <div class="form-group row">
                                                                         <label for="title" class="col-md-4 col-form-label text-md-right">Title</label>

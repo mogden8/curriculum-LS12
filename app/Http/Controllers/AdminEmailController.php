@@ -4,20 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Mail\TemplateEmail;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 
-class AdminEmailController extends Controller implements HasMiddleware
+#[Middleware('auth')]
+class AdminEmailController extends Controller
 {
-    public static function middleware(): array
-    {
-        return [
-            'auth',
-        ];
-    }
-
     /**
      * Display a listing of the resource.
      *

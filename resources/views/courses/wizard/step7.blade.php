@@ -165,12 +165,12 @@
                                     </tr>
                                     @endforeach
 
-                                    <?php
+                                    @php
                                     $learningActivitiesTotal = 0;
                                     foreach($course->learningActivities as $l_activity) {
                                         $learningActivitiesTotal += $l_activity->percentage ?? 0;
                                     }
-                                    ?>
+@endphp
 
                                     <tr class="table-secondary fw-bold">
                                         <td></td>
@@ -269,7 +269,9 @@
                                                     </tr>
 
                                                     @if ($courseProgram->ploCategories->count() > 0)
-                                                        <?php $pos = 0 ?>
+                                                        @php
+$pos = 0
+@endphp
 
                                                         @foreach ($courseProgram->ploCategories as $ploCategory)
                                                             @if ($ploCategory->plos->count() > 0)
@@ -277,7 +279,9 @@
                                                                     <td colspan="2" class="table-active">{{$ploCategory->plo_category}}</td>
                                                                 </tr>
                                                                 @foreach ($ploCategory->plos as $plo)
-                                                                <?php $pos++ ?>
+                                                                @php
+$pos++
+@endphp
                                                                 <tr>
                                                                     <td style="width:5%" >{{$pos}}</td>
                                                                     <td>
@@ -288,14 +292,18 @@
                                                                 @endforeach
                                                             @endif
                                                         @endforeach
-                                                        <?php $hasRan = FALSE ?>
+                                                        @php
+$hasRan = FALSE
+@endphp
                                                         @foreach ($courseProgram->programLearningOutcomes as $plo)
                                                             @if (!isset($plo->category))
                                                                 @if (! $hasRan)
                                                                     <tr>
                                                                         <td class="table-active" colspan="2">Uncategorized PLOs</td>
                                                                     </tr>
-                                                                    <?php $hasRan = TRUE ?>
+                                                                    @php
+$hasRan = TRUE
+@endphp
                                                                 @endif
                                                             <tr>
                                                                 <td>{{($pos++) + 1}}</td>
@@ -390,48 +398,54 @@
 
                                                             <tr>
                                                                 <td></td>
-                                                                <?php $pos = 1 ?>
+                                                                @php
+$pos = 1
+@endphp
                                                                 @foreach ($courseProgram->ploCategories as $ploCategory)
                                                                     @if ($ploCategory->plos->count() > 0)
                                                                         @foreach($ploCategory->plos as $plo)
                                                                             <td style="height:0; text-align: left;">
                                                                                 <span >
-                                                                                    @if(isset($plo->plo_shortphrase))
+                                                                                    @isset($plo->plo_shortphrase)
                                                                                         <b>{{$pos}}.</b><br>
                                                                                         {{$plo->plo_shortphrase}}
                                                                                     @else
                                                                                         PLO: {{$pos}}
-                                                                                    @endif
+                                                                                    @endisset
 
                                                                                 </span>
                                                                             </td>
-                                                                            <?php $pos++ ?>
+                                                                            @php
+$pos++
+@endphp
                                                                         @endforeach
                                                                     @endif
                                                                 @endforeach
                                                                 @foreach ($courseProgram->programLearningOutcomes->where('plo_category_id', null) as $unCategorizedPLO)
                                                                     <td style="height:0;text-align:left;">
                                                                         <span>
-                                                                            @if(isset($unCategorizedPLO->plo_shortphrase))
+                                                                            @isset($unCategorizedPLO->plo_shortphrase)
                                                                                 <b>{{$pos}}</b><br>
                                                                                 {{$unCategorizedPLO->plo_shortphrase}}
                                                                             @else
                                                                                 PLO: {{$pos}}
-                                                                            @endif
+                                                                            @endisset
                                                                         </span>
                                                                     </td>
-                                                                    <?php $pos++ ?>
+                                                                    @php
+$pos++
+@endphp
                                                                 @endforeach
                                                             </tr>
 
                                                             @foreach($l_outcomes as $clo_index => $l_outcome)
                                                             <tr>
                                                                 <td class="w-auto">
-                                                                    @if(isset($l_outcome->clo_shortphrase))
+                                                                    @isset($l_outcome->clo_shortphrase)
                                                                         <b>{{$clo_index+1}}.</b> {{$l_outcome->clo_shortphrase}}
                                                                     @else
                                                                         CLO {{$clo_index+1}}
-                                                                    @endif
+                                                                    @endisset
                                                                 </td>
                                                                 @foreach($courseProgram->ploCategories as $ploCategory)
                                                                     @if ($ploCategory->plos->count() > 0)
@@ -588,12 +602,12 @@
                                             @for($i = 0; $i < $course->standardOutcomes->count(); $i++)
                                                 <td style="height:0; text-align: left;">
                                                     <span >
-                                                        @if(isset($course->standardOutcomes[$i]->s_shortphrase))
+                                                        @isset($course->standardOutcomes[$i]->s_shortphrase)
                                                             <b>{{$i+1}}.</b><br>
                                                             {{$course->standardOutcomes[$i]->s_shortphrase}}
                                                         @else
                                                             CLO {{$i+1}}
-                                                        @endif
+                                                        @endisset
                                                     </span>
                                                 </td>
                                             @endfor
@@ -601,7 +615,7 @@
                                         <tr>
                                             @foreach($course->standardCategory->standards as $standard)
                                                 <!-- Check if this CLO has been mapped to this standard -->
-                                                @if (isset($standardOutcomeMap[$standard->standard_id][$course->course_id]))
+                                                @isset($standardOutcomeMap[$standard->standard_id][$course->course_id])
                                                     <td style="vertical-align:middle;text-align:center;background-color:{{$standardOutcomeMap[$standard->standard_id][$course->course_id]->colour}}">
                                                         <p @if($standardOutcomeMap[$standard->standard_id][$course->course_id]->abbreviation == 'A') style="color:white;" @endif>
                                                             {{$standardOutcomeMap[$standard->standard_id][$course->course_id]->abbreviation}}
@@ -610,7 +624,7 @@
                                                 @else
                                                     <td></td>
                                                     <!-- <td>&#63;</td> -->
-                                                @endif
+                                                @endisset
                                             @endforeach
                                         </tr>
                                     </table>
@@ -638,7 +652,9 @@
                                         <th>Aligned UBC and Ministry Priority</th>
                                     </tr>
 
-                                    <?php $pos = 0 ?>
+                                    @php
+$pos = 0
+@endphp
                                     @foreach ($optionalSubcategories as $optionalSubcategory)
                                         <tr>
                                             <th colspan="2" class="table-secondary">{!! $optionalSubcategory->subcat_name !!}</th>
@@ -649,7 +665,9 @@
                                                     <th colspan="2" class="table-light">{{$year}}</th>
                                                 </tr>
                                                 @foreach ($course->optionalPriorities->where('subcat_id', 1)->where('year', $year) as $priority)
-                                                    <?php $pos++ ?>
+                                                    @php
+$pos++
+@endphp
                                                     <tr>
                                                         <td style="width:5%" >{{$pos}}</td>
                                                         <td>{!! $priority->optional_priority !!}</td>
@@ -660,7 +678,9 @@
 
                                             @foreach ($course->optionalPriorities as $index => $optional_Plo)
                                                 @if ($optionalSubcategory->subcat_id == $optional_Plo->subcat_id)
-                                                    <?php $pos++ ?>
+                                                    @php
+$pos++
+@endphp
                                                     <tr>
                                                         <td style="width:5%" >{{$pos}}</td>
                                                         <td>{!! $optional_Plo->optional_priority !!}</td>

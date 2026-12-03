@@ -2,21 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Table(key: 'campus_id')]
+#[Fillable('campus')]
 class Campus extends Model
 {
     use HasFactory;
 
-    protected $table = 'campuses';
-
-    protected $primaryKey = 'campus_id';
-
     protected $guarded = 'campus_id';
-
-    protected $fillable = ['campus'];
 
     public function faculties(): HasMany
     {

@@ -2,24 +2,22 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
+#[Table(key: 'program_id')]
+#[Fillable('program', 'faculty', 'department', 'level', 'status', 'ProgramOC')]
+#[Guarded('program_id')]
 class Program extends Model
 {
     use \Backpack\CRUD\app\Models\Traits\CrudTrait;
     use HasFactory;
-
-    protected $primaryKey = 'program_id';
-
-    protected $table = 'programs';
-
-    protected $fillable = ['program', 'faculty', 'department',  'level', 'status', 'ProgramOC'];
-
-    protected $guarded = ['program_id'];
 
     public function courses(): BelongsToMany
     {

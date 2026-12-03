@@ -814,7 +814,7 @@
                         return series;
                     }
                 
-                    var programCourses = <?php echo json_encode($programCourses)?>;
+                    var programCourses = @json($programCourses);
                     if (programCourses.length < 1) {
                         $('#high-chart-am').html(`
                             <div class="alert alert-warning wizard">
@@ -904,7 +904,7 @@
                         return series;
                     }
                 
-                    var programCourses = <?php echo json_encode($programCourses)?>;
+                    var programCourses = @json($programCourses);
                     if (programCourses.length < 1) {
                         $('#high-chart-la').html(`
                             <div class="alert alert-warning wizard">
@@ -1462,7 +1462,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-am').html(`
                         <div class="alert alert-warning wizard">
@@ -1545,7 +1545,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-am').html(`
                         <div class="alert alert-warning wizard">
@@ -1629,7 +1629,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-am').html(`
                         <div class="alert alert-warning wizard">
@@ -1713,7 +1713,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-am').html(`
                         <div class="alert alert-warning wizard">
@@ -1797,7 +1797,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-am').html(`
                         <div class="alert alert-warning wizard">
@@ -1881,7 +1881,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-am').html(`
                         <div class="alert alert-warning wizard">
@@ -1964,7 +1964,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-la').html(`
                         <div class="alert alert-warning wizard">
@@ -2048,7 +2048,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-la').html(`
                         <div class="alert alert-warning wizard">
@@ -2132,7 +2132,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-la').html(`
                         <div class="alert alert-warning wizard">
@@ -2216,7 +2216,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-la').html(`
                         <div class="alert alert-warning wizard">
@@ -2300,7 +2300,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-la').html(`
                         <div class="alert alert-warning wizard">
@@ -2384,7 +2384,7 @@
                     return series;
                 }
             
-                var programCourses = <?php echo json_encode($programCourses)?>;
+                var programCourses = @json($programCourses);
                 if (programCourses.length < 1) {
                     $('#high-chart-la').html(`
                         <div class="alert alert-warning wizard">
@@ -2531,10 +2531,10 @@
         document.getElementById("Cluster").checked = true;
     }
 
-    var ms = <?php echo json_encode($programMappingScales)?>;
-    var colours = <?php echo json_encode($programMappingScalesColours)?>;
-    var plosInOrder = <?php echo json_encode($plosInOrder)?>;
-    var freq = <?php echo json_encode($freqForMS)?>;
+    var ms = @json($programMappingScales);
+    var colours = @json($programMappingScalesColours);
+    var plosInOrder = @json($plosInOrder);
+    var freq = @json($freqForMS);
     var seriesPLOCLO = [];
     
     seriesPLOCLO = generateData();
@@ -2552,9 +2552,9 @@
         return seriesPLOCLO;
     }
 
-    var programCourses = <?php echo json_encode($programCourses)?>;
-    var plos = <?php echo json_encode($plos)?>;
-    var ms = <?php echo json_encode($mappingScales)?>;
+    var programCourses = @json($programCourses);
+    var plos = @json($plos);
+    var ms = @json($mappingScales);
     if (plos.length < 1) {
         $('#high-chart').html(`
             <div class="alert alert-warning wizard">

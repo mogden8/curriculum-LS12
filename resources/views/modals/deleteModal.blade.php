@@ -14,7 +14,7 @@
 
             <form action="{{route('syllabus.delete', $syllabus->id)}}" method="POST">
                 @csrf
-                {{ method_field("DELETE") }}
+                @method("DELETE")
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary col-3" data-bs-dismiss="modal">

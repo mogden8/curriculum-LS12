@@ -9,12 +9,13 @@ use App\Rules\GoogleRecaptcha;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
-class RegisterController extends Controller implements HasMiddleware
+#[Middleware('guest')]
+class RegisterController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
@@ -35,13 +36,6 @@ class RegisterController extends Controller implements HasMiddleware
      * @var string
      */
     protected $redirectTo = '/login';
-
-    public static function middleware(): array
-    {
-        return [
-            'guest',
-        ];
-    }
 
     /**
      * Get a validator for an incoming registration request.

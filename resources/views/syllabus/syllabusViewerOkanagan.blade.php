@@ -245,7 +245,7 @@
 
 
         <!--  course alignment table -->
-        @if (isset($courseAlignment))
+        @isset($courseAlignment)
 
             <div class="mb-4">
                 <div>
@@ -275,8 +275,8 @@
                     </tbody>
                 </table>
             </div>
-        @endif
-        @if (isset($outcomeMaps))
+        @endisset
+        @isset($outcomeMaps)
             <div class="p-0 m-0" id="outcomeMapsDiv">
                 @foreach ($outcomeMaps as $programId => $outcomeMap)
                     <div class="p-0 m-0" id="outcomeMapsDiv">
@@ -369,11 +369,11 @@
                                             @foreach ($outcomeMap['clos'] as $clo)
                                                 <tr>
                                                     <td class="w-auto">
-                                                        @if (isset($clo->clo_shortphrase))
+                                                        @isset($clo->clo_shortphrase)
                                                             {{$clo->clo_shortphrase}}
                                                         @else
                                                             {{$clo->l_outcome}}
-                                                        @endif
+                                                        @endisset
                                                     </td>
                                                     @foreach ($outcomeMap['program']->ploCategories as $category)
                                                         @if ($category->plos->count() > 0)
@@ -421,7 +421,7 @@
             </div>
         @else
             <div class="p-0 m-0" id="outcomeMapsDiv"></div>
-        @endif
+        @endisset
         <!--  course schedule table -->
         <div class="mb-4">
             <div>

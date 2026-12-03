@@ -5,15 +5,15 @@
 <div class="container">
     <div class="row justify-content-center" style="padding-bottom:265px;">
         <div class="col-md-8">
-            @if (session('resent'))
+            @session('resent')
                         <div class="alert alert-success" role="alert">
                             {{ __('A new verification link has been sent to your email address.') }}
                         </div>
-            @elseif (!session('resent'))
+            @elseif (!$value)
                 <div class="alert alert-success" role="alert">
                     {{ __('An email has been sent to you for verification. Please be sure to check your spam/junk folder.') }}
                 </div>
-            @endif
+            @endsession
             <div class="card">
                 <div class="card-body">
                 <div class="card-header">{{ __('Verify Your Email Address') }}</div>

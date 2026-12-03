@@ -8829,11 +8829,11 @@
 
                                         </td>
                                         @if(count($ploCategories)>0)
-                                            @if(isset($pl_outcomes[$i]->category->plo_category))
+                                            @isset($pl_outcomes[$i]->category->plo_category)
                                                 <td>{{$pl_outcomes[$i]->category->plo_category}}</td>
                                             @else
                                                 <td>Uncategorised</td>
-                                            @endif
+                                            @endisset
                                         @endif
                                     </tr>
                                 @endfor
@@ -8911,11 +8911,11 @@
 
                                     <td style="height:0; vertical-align: bottom; text-align: left;">
                                         <span @if(count($pl_outcomes) <=4) style="font-size: 100%;"@elseif(count($pl_outcomes)<= 6) style="font-size: 80%;"@else style="font-size:70%" @endif>
-                                            @if(isset($pl_outcomes[$i]->plo_shortphrase))
+                                            @isset($pl_outcomes[$i]->plo_shortphrase)
                                             {{$i+1}}.{{$pl_outcomes[$i]->plo_shortphrase}}
                                             @else
                                                 PLO {{$i+1}}
-                                            @endif
+                                            @endisset
 
                                         </span>
                                     </td>
@@ -8928,11 +8928,11 @@
                                         <td style="max-width:0; height: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;min-width: 8em;
                                         max-width: 8em;">
                                             <span style= "font-size: 78%;" width="15%">
-                                            @if(isset($l_outcomes[$i]->clo_shortphrase))
+                                            @isset($l_outcomes[$i]->clo_shortphrase)
                                                 {{$i+1}}. {{$l_outcomes[$i]->clo_shortphrase}}
                                             @else
                                                 CLO {{$i+1}}
-                                            @endif
+                                            @endisset
                                             </span>
                                         </td>
 

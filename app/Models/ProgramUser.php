@@ -2,20 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[WithoutIncrementing]
+#[Guarded('permission')]
+#[Fillable('user_id', 'program_id')]
 class ProgramUser extends Model
 {
     use HasFactory;
 
-    protected $table = 'program_users';
-
     protected $primary = 'id';
 
-    protected $guarded = ['permission'];
-
-    protected $fillable = ['user_id', 'program_id'];
-
-    public $incrementing = false;
 }

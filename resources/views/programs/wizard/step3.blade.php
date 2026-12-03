@@ -223,7 +223,7 @@
 
                                                             <form action="{{route('courses.remove', $programCourse->course_id)}}" method="POST" class="float-right ml-2">
                                                                 @csrf
-                                                                {{method_field('GET')}}
+                                                                @method('GET')
                                                                 <input type="hidden" class="form-check-input " name="program_id" value={{$program->program_id}}>
                                                                 <div class="modal-footer">
                                                                 <button style="width:60px" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>

@@ -2,17 +2,15 @@
 
 namespace App\Models\syllabus;
 
+use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[Guarded('id', 'course_id')]
 class Syllabus extends Model
 {
     use HasFactory;
-
-    protected $guarded = ['id', 'course_id'];
-
-    protected $table = 'syllabi';
 
     public function users(): BelongsToMany
     {

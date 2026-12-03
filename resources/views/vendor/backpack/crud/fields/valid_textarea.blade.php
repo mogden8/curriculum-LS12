@@ -9,9 +9,9 @@
     	>{{ old(square_brackets_to_dots($field['name'])) ?? $field['value'] ?? $field['default'] ?? '' }}</textarea>
 
     {{-- HINT --}}
-    @if (isset($field['hint']))
+    @isset($field['hint'])
         <p class="help-block">{!! $field['hint'] !!}</p>
-    @endif
+    @endisset
 @include('crud::fields.inc.wrapper_end')
 
 {{-- ########################################## --}}

@@ -146,7 +146,7 @@
 
                                             <form action="{{ route('programs.duplicate', $program->program_id) }}" method="GET">
                                                 @csrf
-                                                {{method_field('GET')}}
+                                                @method('GET')
 
                                                 <div class="modal-body">
 
@@ -191,7 +191,7 @@
 
                                             <form action="{{route('programs.destroy', $program->program_id)}}" method="POST" class="float-right">
                                                 @csrf
-                                                {{method_field('DELETE')}}
+                                                @method('DELETE')
 
                                                 <div class="modal-footer">
                                                     <button style="width:60px" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
@@ -282,7 +282,7 @@
 
                                             <form action="{{ route('programs.duplicate', $program->program_id) }}" method="GET">
                                                 @csrf
-                                                {{method_field('GET')}}
+                                                @method('GET')
 
                                                 <div class="modal-body">
 
@@ -707,7 +707,7 @@
 
                                                     <form action="{{route('syllabus.delete', $syllabus->id)}}" method="POST">
                                                         @csrf
-                                                        {{method_field('DELETE')}}
+                                                        @method('DELETE')
 
                                                         <div class="modal-footer">
                                                             <button style="width:60px" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
@@ -730,7 +730,7 @@
                                                     </div>
                                                     <form action="{{ route('syllabus.duplicate', $syllabus->id) }}" method="GET">
                                                         @csrf
-                                                        {{method_field('GET')}}
+                                                        @method('GET')
                                                         <div class="modal-body">
 
                                                             <div class="form-group row">
@@ -848,7 +848,7 @@
                                                     </div>
                                                     <form action="{{ route('syllabus.duplicate', $syllabus->id) }}" method="GET">
                                                         @csrf
-                                                        {{method_field('GET')}}
+                                                        @method('GET')
                                                         <div class="modal-body">
 
                                                             <div class="form-group row">
@@ -1301,14 +1301,14 @@
 </script>
 
 <script type="application/javascript">
-    var faculties = <?php echo json_encode($faculties);?>;
+    var faculties = @json($faculties);
     var vFaculties = faculties.filter(item => {
         return item.campus_id === 1;
     });
     var oFaculties = faculties.filter(item => {
         return item.campus_id === 2;
     });
-    var departments = <?php echo json_encode($departments);?>;
+    var departments = @json($departments);
 
     $(document).ready(function () {
         // Enables functionality of tool tips
@@ -1320,7 +1320,7 @@
             modal.show();
         });
 
-        // var faculties = {!! json_encode($faculties, JSON_HEX_TAG) !!};
+        // var faculties = @json($faculties, JSON_HEX_TAG);
         // var vFaculties = faculties.filter(item => {
         //     return item.campus_id === 1;
         // });
@@ -1382,7 +1382,7 @@
 
         });
 
-        // var departments = {!! json_encode($departments, JSON_HEX_TAG) !!};
+        // var departments = @json($departments, JSON_HEX_TAG);
 
         $('#faculty').change( function() {
             var facultyId = parseInt($('#faculty').find(':selected').attr('name'));

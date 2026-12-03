@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[Table(key: 'pl_outcome_id')]
+#[Fillable('program_id', 'pl_outcome', 'plo_shortphrase', 'pl_outcome_id', 'plo_category_id', 'position')]
 class ProgramLearningOutcome extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'pl_outcome_id';
-
-    protected $fillable = ['program_id', 'pl_outcome', 'plo_shortphrase', 'pl_outcome_id', 'plo_category_id', 'position'];
 
     protected static function boot()
     {
@@ -21,8 +21,8 @@ class ProgramLearningOutcome extends Model
 
         // Add default ordering by category_id and position
         static::addGlobalScope('order', function ($builder) {
-            $builder->orderBy('plo_category_id', 'asc')
-                ->orderBy('position', 'asc');
+            $builder->orderBy('plo_category_id')
+                ->orderBy('position');
         });
     }
 

@@ -2,19 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable('email', 'invitation_token', 'accepted', 'accepted_at')]
 class Invite extends Model
 {
     use HasFactory;
-
-    protected $fillable = [
-        'email',
-        'invitation_token',
-        'accepted',
-        'accepted_at',
-    ];
 
     // Generate Token
     public function generateToken()

@@ -15,7 +15,7 @@
 
                 <div class="col-md-8">
                 <label for="email_recipients" class="col-md-3 col-form-label text-md-right"><span class="requiredField">*</span>Email Recipients</label>
-                    <?php
+                    @php
                         use Illuminate\Support\Facades\DB;
                         echo '<select id="email_recipients" name="email_recipients">';  // create dropdown for recipient selection
                         
@@ -27,7 +27,7 @@
                             echo '<option value="'.$role_id[$idx] . '">' . ucfirst($user_roles[$idx]) . '</option>';  // ucfirst capitalizes first letter.
                         }
                         echo '</select>';  // close dropdown
-                    ?>
+@endphp
                     <br>
                     <label for="email_subject" class="col-md-3 col-form-label text-md-right"><span class="requiredField">*</span>Email Subject</label>
                     <textarea id="email_subject" name="email_subject" type="text" cols="60" rows="1" style="vertical-align: middle;" required spellcheck="true"></textarea>

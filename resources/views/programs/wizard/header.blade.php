@@ -25,7 +25,7 @@
 
                                 <form action="{{ route('programs.duplicate', $program->program_id) }}" method="GET">
                                     @csrf
-                                    {{method_field('GET')}}
+                                    @method('GET')
 
                                     <div class="modal-body">
 
@@ -233,7 +233,7 @@
                                     </div>
                                     <form action="{{route('programs.destroy', $program->program_id)}}" method="POST" class="float-right">
                                         @csrf
-                                        {{method_field('DELETE')}}
+                                        @method('DELETE')
                                         <div class="modal-footer">
                                         <button style="width:60px" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
                                         <button style="width:60px" type="submit" class="btn btn-danger btn-sm">Delete</button>
@@ -271,10 +271,10 @@
 </div>
 
 <script>
-    var program = {!! json_encode($program, JSON_HEX_TAG) !!};
-    var campuses = {!! json_encode($campuses, JSON_HEX_TAG) !!};
-    var faculties = {!! json_encode($faculties, JSON_HEX_TAG) !!};
-    var departments = {!! json_encode($departments, JSON_HEX_TAG) !!};
+    var program = @json($program, JSON_HEX_TAG);
+    var campuses = @json($campuses, JSON_HEX_TAG);
+    var faculties = @json($faculties, JSON_HEX_TAG);
+    var departments = @json($departments, JSON_HEX_TAG);
     var vFaculties = faculties.filter(item => {
         return item.campus_id === 1;
     });
@@ -448,7 +448,7 @@
         }
     });
 
-        // var departments = {!! json_encode($departments, JSON_HEX_TAG) !!};
+        // var departments = @json($departments, JSON_HEX_TAG);
 
         $('#faculty').change( function() {
             var facultyId = parseInt($('#faculty').find(':selected').attr('name'));

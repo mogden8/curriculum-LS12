@@ -22,14 +22,14 @@
   >
 
   {{-- HINT --}}
-  @if (isset($field['hint']))
+  @isset($field['hint'])
       <p class="help-block text-muted text-sm">{!! $field['hint'] !!}</p>
-  @endif
+  @endisset
   <br><div class="unpadded hidden-label card-body row">
 @foreach($field['fields'] as $subfield)
-    @if (isset($subfield['lclass']))
+    @isset($subfield['lclass'])
     <div id="labelspan" class="hidden-label {!!$subfield['lclass']!!}">{!!$subfield['label']!!}</div>
-    @endif
+    @endisset
 @endforeach
   </div>
 <div class="container-repeatable-elements">

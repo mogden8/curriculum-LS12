@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[Table(key: 'standard_id')]
+#[Fillable('standard_id', 'standard_category_id', 's_shortphrase', 's_outcome')]
 class Standard extends Model
 {
     use HasFactory;
-
-    protected $primaryKey = 'standard_id';
-
-    protected $fillable = ['standard_id', 'standard_category_id', 's_shortphrase', 's_outcome'];
 
     public function learningOutcomes(): BelongsToMany
     {

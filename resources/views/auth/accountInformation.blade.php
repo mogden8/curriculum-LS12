@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
-@if (session('status'))
+@session('status')
     <div class="alert alert-success" role="alert">
-        {{ session('status') }}
+        {{ $value }}
     </div>
-@endif
+@endsession
 <div class="container" style="padding-bottom:218px;">
     <div class="row justify-content-center">
         <div class="col-md-8">
